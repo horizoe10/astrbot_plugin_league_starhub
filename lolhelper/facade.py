@@ -57,6 +57,7 @@ class Facade:
             settings.gamedata_refresh_hours,
             settings.champion_aliases,
             self.logger,
+            tft_page_ttl=settings.ttl_tft,
         )
         self.svc = OpggService(
             self.mcp,

@@ -18,10 +18,11 @@ from typing import Any
 from urllib.parse import urljoin
 
 from .log import default_logger
-from .cache import JsonStore
+from .cache import JsonStore, TTLCache
 from .errors import NotFoundError
 from .net import HttpClient
 from .nicknames import NICKNAMES
+from .tft_web import COMPS_URL
 
 _NORM_RE = re.compile(r"[\s'’·.\-_]+")
 SCHEMA = 10  # bump when the cached game data layout changes
@@ -35,7 +36,6 @@ TFT_CHESS = TFT_JS.format("chess")
 TFT_CHAMP_ICON = "https://game.gtimg.cn/images/lol/act/img/tft/champions/{}"
 TFT_STORE = "https://game.gtimg.cn/images/lol/tftstore/s{set}/624x318/{id}.png"
 OPGG_TFT_ART = "https://c-tft-api.op.gg/img/set/{set}/tft-champion/{slug}.webp"
-OPGG_TFT_COMPS = "https://op.gg/zh-cn/tft/meta-trends/comps"  # embeds every unit's set art (splashImageUrl)
 _OPGG_ART_RE = re.compile(r'"key":"([^"]+)","name":"[^"]*","imageUrl":"[^"]*","splashImageUrl":"(https://[^"]+)"')
 
 
@@ -53,6 +53,8 @@ class GameData:
         refresh_hours: float = 24,
         custom_aliases: dict[str, str] | None = None,
         logger: Any = None,
+        *,
+        tft_page_ttl: float = 60,
     ):
         self.http = http
         self.ddragon = ddragon_base.rstrip("/")
@@ -67,6 +69,8 @@ class GameData:
         self._lol_lock = asyncio.Lock()
         self._spells_cache: dict[str, list[dict]] = {}
         self._tft_lock = asyncio.Lock()
+        self._tft_pages = TTLCache(max_items=1)
+        self._tft_page_ttl = min(tft_page_ttl, 60)
         self._champ_index: dict[str, str] = {}
         self._zh_name_index: dict[str, str] = {}
         self._tft_champ_index: dict[str, str] = {}
@@ -96,6 +100,8 @@ class GameData:
         if self.tft and not force and not self._stale(self.tft):
             return
         async with self._tft_lock:
+            if force:
+                self._tft_pages.clear()
             if not self.tft:
                 self.tft = await self.tft_store.load({}) or {}
                 self._index_tft()
@@ -265,6 +271,17 @@ class GameData:
         async with self.http.session.get(url, proxy=self.http.proxy, timeout=aiohttp.ClientTimeout(total=15)) as resp:
             return await resp.text(errors="ignore") if resp.status == 200 else ""
 
+    async def tft_comps_page(self) -> str:
+        """Share the page download between static TFT data refresh and the live comp list."""
+        async def load() -> str:
+            page = await self._get_text(COMPS_URL)
+            if not page.strip():
+                raise ValueError("OP.GG 云顶阵容页响应为空")
+            return page
+
+        page, _ = await self._tft_pages.get_or_load(COMPS_URL, self._tft_page_ttl, load)
+        return page
+
     async def _tft_banner(self, set_no: int) -> dict[str, str]:
         """Season banner and Chinese season logo of the Tencent TFT site ({"bg", "logo"}): the usual file names
         for this set first, else the newest season referenced by the site's stylesheet."""
@@ -341,7 +358,7 @@ class GameData:
         if not missing:
             return {}
         try:
-            page = await self._get_text(OPGG_TFT_COMPS)
+            page = await self.tft_comps_page()
         except Exception as exc:
             self.logger.info(f"[lolhelper] OP.GG 云顶棋子原画获取失败：{exc}")
             page = ""

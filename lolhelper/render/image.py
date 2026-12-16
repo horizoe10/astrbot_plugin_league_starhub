@@ -1,7 +1,7 @@
 """Image output with a fallback chain.
 
-1. AstrBot t2i service (Star.html_render) renders templates/card.html.
-2. Local Playwright, if installed, renders the same HTML.
+1. Local Playwright, if installed, renders templates/card.html.
+2. AstrBot t2i service (Star.html_render) renders the same HTML.
 3. Caller falls back to AstrBot text_to_image(markdown) or plain text.
 """
 
@@ -25,6 +25,7 @@ FetchFn = Callable[[str], Awaitable[tuple[bytes, str] | None]]
 MAX_INLINE_BYTES = 400_000
 # The AstrBot text-to-image service renders on a fixed 800px-wide page; narrower cards leave a dark strip on the right.
 T2I_VIEWPORT_WIDTH = 800
+LOCAL_RETRY_DELAY = 60
 
 
 class ImageRenderError(Exception):
@@ -118,12 +119,7 @@ class ImageRenderer:
         self.logger = logger or default_logger
         self.inliner = IconInliner(fetch) if fetch else None
         self.art = art  # ArtProcessor: LoL Esports team logos, compact banner art
-        try:
-            import playwright  # noqa: F401
-
-            self._playwright_ok = True
-        except ImportError:
-            self._playwright_ok = False
+        self._local_retry_at = 0.0
 
     async def _data(self, doc: Doc, min_width: int = 0) -> dict[str, Any]:
         # min_width fills the render service's fixed viewport: no empty strip on the right
@@ -147,7 +143,7 @@ class ImageRenderer:
         order = {
             "t2i": ["t2i"],
             "playwright": ["playwright"],
-            "auto": ["playwright", "t2i"] if self._playwright_ok else ["t2i"],
+            "auto": ["playwright", "t2i"] if time.monotonic() >= self._local_retry_at else ["t2i"],
         }.get(self.strategy, ["t2i"])
         errors: list[str] = []
         for name in order:
@@ -158,7 +154,7 @@ class ImageRenderer:
                     return await self._playwright(doc)
             except Exception as exc:  # try next strategy
                 if name == "playwright" and self.strategy == "auto":
-                    self._playwright_ok = False  # do not retry a broken local browser every time
+                    self._local_retry_at = time.monotonic() + LOCAL_RETRY_DELAY
                 errors.append(f"{name}: {type(exc).__name__}: {exc}")
                 self.logger.warning(f"[lolhelper] 图片渲染 {name} 失败：{exc}")
         raise ImageRenderError("; ".join(errors) or "没有可用的图片渲染方式")

@@ -96,7 +96,7 @@ class TftService:
         return decks, created, meta
 
     async def _web_decks(self) -> tuple[list[dict], dict]:
-        got = parse_comps(await self.gd._get_text(COMPS_URL))
+        got = parse_comps(await self.gd.tft_comps_page())
         if not got:
             raise ValueError("页面里没有阵容数据")
         decks, meta = got

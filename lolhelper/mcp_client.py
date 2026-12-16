@@ -15,13 +15,13 @@ from typing import Any
 import aiohttp
 
 from .log import default_logger
-from . import VERSION
+from . import PLUGIN_NAME, VERSION
 from .dsl import parse_opgg_text
 from .errors import NotFoundError, UpstreamError
 from .net import HttpClient, RateLimiter, _backoff
 
 PROTOCOL_VERSION = "2025-06-18"
-CLIENT_INFO = {"name": "astrbot_plugin_lolhelper", "version": VERSION}
+CLIENT_INFO = {"name": PLUGIN_NAME, "version": VERSION}
 
 NOT_FOUND_HINTS = ("not found", "does not exist", "no data", "존재하지")
 

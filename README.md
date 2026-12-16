@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/assets/logo-v13.png" width="140" alt="联盟星枢">
+<img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/assets/logo-v13.png" width="140" alt="联盟星枢">
 
-# 联盟星枢
+# 联盟星枢 · League Starhub
 
 **英雄联盟 · 云顶之弈助手**
 
 AstrBot 插件 · 星枢系列
 
-![version](https://img.shields.io/badge/version-2.2.0-C8AA6E)
+![version](https://img.shields.io/badge/version-2.3.0-C8AA6E)
 ![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.10-0AC8B9)
 ![python](https://img.shields.io/badge/python-%E2%89%A53.10-3776AB)
 ![data](https://img.shields.io/badge/data-OP.GG%20MCP-5383E8)
@@ -21,21 +21,31 @@ AstrBot 插件 · 星枢系列
 
 ## 🖼️ 效果预览
 
-| 📜 战绩列表 | ⚔️ 单局详情 |
-|:---:|:---:|
-| <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/matches-v5.jpg" width="380"> | <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/game-v5.jpg" width="380"> |
-| **🛡️ 英雄出装** | **📈 版本梯队** |
-| <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/champion-v5.jpg" width="380"> | <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/tier-v5.jpg" width="380"> |
-| **🤖 AI 近期诊断** | **🏅 群周榜 · AI 周报** |
-| <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/diagnose-v5.jpg" width="380"> | <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/group-week-v5.jpg" width="380"> |
-| **⚖️ 群友 PK** | **🎲 赛事竞猜** |
-| <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/group-pk-v5.jpg" width="380"> | <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/group-bets-v5.jpg" width="380"> |
-| **🎬 赛况（每局数据）** | **📊 积分榜** |
-| <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/esports-match-v5.jpg" width="380"> | <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/esports-standings-v5.jpg" width="380"> |
-| **♟️ 云顶强势阵容** | **🧩 云顶阵容详情** |
-| <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/tft-meta-v5.jpg" width="380"> | <img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_lolhelper@main/docs/preview/tft-deck-v5.jpg" width="380"> |
+<table>
+  <tr>
+    <td width="20%" align="center" valign="top"><b>云顶强势阵容</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-meta-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-meta-v220.jpg" width="155" alt="云顶强势阵容"></a></td>
+    <td width="20%" align="center" valign="top"><b>云顶阵容详情</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-deck-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-deck-v220.jpg" width="155" alt="云顶阵容详情"></a></td>
+    <td width="20%" align="center" valign="top"><b>云顶棋子出装</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-champion-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-champion-v220.jpg" width="155" alt="云顶棋子出装"></a></td>
+    <td width="20%" align="center" valign="top"><b>云顶装备</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-item-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-item-v220.jpg" width="155" alt="云顶装备"></a></td>
+    <td width="20%" align="center" valign="top"><b>云顶强化符文</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-augment-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tft-augment-v220.jpg" width="155" alt="云顶强化符文"></a></td>
+  </tr>
+  <tr>
+    <td width="20%" align="center" valign="top"><b>战绩列表</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/matches-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/matches-v220.jpg" width="155" alt="战绩列表"></a></td>
+    <td width="20%" align="center" valign="top"><b>单局详情</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/game-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/game-v220.jpg" width="155" alt="单局详情"></a></td>
+    <td width="20%" align="center" valign="top"><b>英雄出装</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/champion-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/champion-v220.jpg" width="155" alt="英雄出装"></a></td>
+    <td width="20%" align="center" valign="top"><b>版本梯队</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tier-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/tier-v220.jpg" width="155" alt="版本梯队"></a></td>
+    <td width="20%" align="center" valign="top"><b>海克斯大乱斗</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/mayhem-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/mayhem-v220.jpg" width="155" alt="海克斯大乱斗"></a></td>
+  </tr>
+  <tr>
+    <td width="20%" align="center" valign="top"><b>赛事赛况</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/esports-match-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/esports-match-v220.jpg" width="155" alt="赛事赛况"></a></td>
+    <td width="20%" align="center" valign="top"><b>赛事积分榜</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/esports-standings-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/esports-standings-v220.jpg" width="155" alt="赛事积分榜"></a></td>
+    <td width="20%" align="center" valign="top"><b>群周榜与 AI 周报</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/group-week-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/group-week-v220.jpg" width="155" alt="群周榜与 AI 周报"></a></td>
+    <td width="20%" align="center" valign="top"><b>群友 PK</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/group-pk-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/group-pk-v220.jpg" width="155" alt="群友 PK"></a></td>
+    <td width="20%" align="center" valign="top"><b>AI 近期诊断</b><br><a href="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/diagnose-v220.jpg"><img src="https://gcore.jsdelivr.net/gh/horizoe10/astrbot_plugin_league_starhub@main/docs/preview/diagnose-v220.jpg" width="155" alt="AI 近期诊断"></a></td>
+  </tr>
+</table>
 
-> 示例图中的群友昵称、群榜数据和 AI 点评文字为演示内容，其余为真实查询结果。
+> 点击图片查看大图。群友昵称、群榜数据和 AI 点评文字为演示内容，其余为查询示例。
 
 ## ✨ 功能
 
@@ -269,12 +279,12 @@ flowchart LR
 
 > 🔐 访问控制对 AstrBot 管理员无效。黑名单里的人或群发指令，机器人不回应；黑名单优先于白名单。白名单开启后，只有名单里的群和用户能用，私聊需要本人在名单里。设为“仅限管理员”的指令，普通用户使用时会收到提示，菜单里也不再显示。这些都可以在 WebUI 修改，也可以由管理员在聊天里用 `/lol 名单` 修改，修改会写回插件配置。
 
-> 🔧 数据源地址、缓存时长、渲染细节等高级项已隐藏，需要时可在 `data/config/astrbot_plugin_lolhelper_config.json` 中修改。
+> 🔧 数据源地址、缓存时长、渲染细节等高级项已隐藏，需要时可在 `data/config/astrbot_plugin_league_starhub_config.json` 中修改。
 
 <details>
 <summary>📦 安装与开发</summary>
 
-将仓库放到 `AstrBot/data/plugins/astrbot_plugin_lolhelper` 后在 WebUI 重载。
+将仓库放到 `AstrBot/data/plugins/astrbot_plugin_league_starhub` 后在 WebUI 重载。
 
 - 依赖 `aiohttp`、`jinja2`（AstrBot 已自带）。
 - `Pillow` 用于裁剪、压缩卡片里的图片和生成猜英雄的图片题，AstrBot 一般已自带；缺少时卡片照常出图（图片不压缩），猜英雄的图片题无法使用。

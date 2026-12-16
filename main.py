@@ -1,4 +1,4 @@
-"""AstrBot 联盟星枢 (lolhelper) — LoL / TFT data with text, Markdown and image output."""
+"""AstrBot 联盟星枢 (League Starhub) — LoL / TFT data with text, Markdown and image output."""
 
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ from .lolhelper.service import league_label
 from .lolhelper.storage import account_label, sub_league_list
 from .lolhelper.ai import AiReviewer
 from .lolhelper.group import GroupManager
+from .lolhelper.migrate import migrate_legacy_plugin
 from .lolhelper.doc import Cell as Comp_cell
 from .lolhelper.wegame import parse_cookie
 from .lolhelper.wegame_login import DONE, EXPIRED, FAILED, SCANNED, WeChatQrLogin, WeGameQrLogin
@@ -118,8 +119,9 @@ class LolHelperPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig | None = None):
         super().__init__(context)
         self.config = config if config is not None else {}
-        self.settings = Settings.from_config(dict(self.config))
         data_dir = StarTools.get_data_dir(PLUGIN_NAME)
+        migrate_legacy_plugin(self.config, data_dir, logger)
+        self.settings = Settings.from_config(dict(self.config))
         self.f = Facade(self.settings, data_dir, html_render=self.html_render, logger=logger)
         self.push = PushManager(self.f, self._push_send, logger)
         self._wg_login_busy = False

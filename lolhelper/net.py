@@ -11,10 +11,10 @@ from typing import Any
 import aiohttp
 
 from .log import default_logger
-from . import VERSION
+from . import PLUGIN_NAME, REPO_URL, VERSION
 from .errors import UpstreamError
 
-DEFAULT_UA = f"astrbot_plugin_lolhelper/{VERSION} (+https://github.com/horizoe10/astrbot_plugin_lolhelper)"
+DEFAULT_UA = f"{PLUGIN_NAME}/{VERSION} (+{REPO_URL})"
 
 
 def image_type(data: bytes) -> str | None:

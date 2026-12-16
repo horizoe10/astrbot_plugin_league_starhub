@@ -24,10 +24,10 @@ from aiohttp import web
 ROOT = Path(__file__).resolve().parent.parent
 WORK = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / ".astrbot_work").resolve()
 os.environ["ASTRBOT_ROOT"] = str(WORK)
-PLUGIN_DIR = WORK / "data" / "plugins" / "astrbot_plugin_lolhelper"
+PLUGIN_DIR = WORK / "data" / "plugins" / "astrbot_plugin_league_starhub"
 if PLUGIN_DIR.exists():
     shutil.rmtree(PLUGIN_DIR)
-shutil.rmtree(WORK / "data" / "plugin_data" / "astrbot_plugin_lolhelper", ignore_errors=True)
+shutil.rmtree(WORK / "data" / "plugin_data" / "astrbot_plugin_league_starhub", ignore_errors=True)
 shutil.copytree(ROOT, PLUGIN_DIR, ignore=shutil.ignore_patterns(".git", "__pycache__", ".smoke", ".astrbot_work", "tests"))
 os.chdir(WORK)
 sys.path.insert(0, str(WORK))
@@ -42,7 +42,7 @@ from astrbot.core.star.filter.command import CommandFilter  # noqa: E402
 from astrbot.core.star.star_handler import star_handlers_registry  # noqa: E402
 from astrbot.core.utils.t2i.renderer import HtmlRenderer  # noqa: E402
 
-MODULE = "data.plugins.astrbot_plugin_lolhelper.main"
+MODULE = "data.plugins.astrbot_plugin_league_starhub.main"
 FAILS: list[str] = []
 
 
@@ -263,7 +263,7 @@ async def main() -> int:
         ("tft 强化 贷款 -t", "tft_augment", "贷款"),
         ("tft 阵容 -i", "tft_meta", "<image"),
         ("lol 大区", "lol_regions", "艾欧尼亚"),
-        ("lol 状态", "lol_status", "联盟星枢 v2.2.0"),
+        ("lol 状态", "lol_status", "联盟星枢 v2.3.0"),
         ("lol 帮助", "lol_help", "/lol 英雄"),
         ("lol 帮助 赛事", "lol_help", "▸ 赛况　每局数据与 MVP"),
         ("lol 帮助 竞猜", "lol_help", "别名："),

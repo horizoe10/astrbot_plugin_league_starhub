@@ -1,8 +1,12 @@
 """OP.GG TFT comps page parsing (lolhelper.tft_web)."""
 
+import asyncio
 import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 from lolhelper.tft_web import augment_picks, detail_request, match_cluster, parse_comps, parse_detail, tags
+from lolhelper.tft import TftService
 
 
 def _page(value: dict, tables: dict) -> str:
@@ -38,6 +42,32 @@ def test_comps_follow_the_site():
 
 def test_page_without_comps():
     assert parse_comps("<html></html>") is None
+
+
+def test_art_and_decks_share_one_page_download(gd, monkeypatch):
+    art_url = "https://c-tft-api.op.gg/img/set/19/tft-champion/ahri.webp"
+    unit = {"key": "DA_Ahri19", "name": "阿狸", "imageUrl": "icon.png", "splashImageUrl": art_url}
+    page = _page({"comps": [_comp("阿狸", 4.0)]}, {"champions": [unit]})
+
+    async def download(url):
+        await asyncio.sleep(0)  # let the second consumer reach the in-flight request
+        return page
+
+    fetch = AsyncMock(side_effect=download)
+    monkeypatch.setattr(gd, "_get_text", fetch)
+    tft = TftService(SimpleNamespace(gd=gd, mcp=None))
+    monkeypatch.setattr(tft, "_mcp_decks", AsyncMock(return_value=([], 0, {})))
+
+    async def run():
+        art, (decks, _) = await asyncio.gather(
+            gd._tft_opgg_art(19, {unit["key"]: {}}), tft._web_decks()
+        )
+        assert art == {unit["key"]: art_url}
+        assert decks[0]["units"][0]["key"] == unit["key"]
+        assert await gd.tft_comps_page() == page
+        fetch.assert_awaited_once()
+
+    asyncio.run(run())
 
 
 def _item(key, name):
